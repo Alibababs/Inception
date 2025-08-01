@@ -18,7 +18,7 @@ services:
       context: ./requirements/wordpress
     container_name: wordpress
     volumes:
-      - wordpress_files:/var/www/html
+      - wordpress_files:/var/www/wordpress
     depends_on:
       - mariadb
     networks:
@@ -30,10 +30,10 @@ services:
       context: ./requirements/mariadb
     container_name: mariadb
     environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_USER: wpuser
-      MYSQL_PASSWORD: wppass
-      MYSQL_ROOT_PASSWORD: rootpass
+      SQL_DATABASE: wordpress
+      SQL_USER: wpuser
+      SQL_PASSWORD: wppass
+      SQL_ROOT_PASSWORD: rootpass
     volumes:
       - wordpress_db:/var/lib/mysql
     networks:
