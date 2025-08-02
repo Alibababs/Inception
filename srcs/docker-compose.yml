@@ -6,43 +6,46 @@ services:
     ports:
       - "443:443"
     volumes:
-      - wordpress_files:/var/www/html
+      - wordpress_files:/var/www/wordpress
     depends_on:
       - wordpress
     networks:
-      - wpnet
+      - inception
     restart: always
 
   wordpress:
     build:
       context: ./requirements/wordpress
     container_name: wordpress
+    env_file: .env
     volumes:
       - wordpress_files:/var/www/wordpress
     depends_on:
       - mariadb
     networks:
-      - wpnet
+      - inception
     restart: always
 
   mariadb:
     build:
       context: ./requirements/mariadb
     container_name: mariadb
-    environment:
-      SQL_DATABASE: wordpress
-      SQL_USER: wpuser
-      SQL_PASSWORD: wppass
-      SQL_ROOT_PASSWORD: rootpass
+    env_file: .env
     volumes:
       - wordpress_db:/var/lib/mysql
     networks:
-      - wpnet
+      - inception
     restart: always
+    
 
 volumes:
   wordpress_db:
+    name: wordpress_db
+    driver: local
   wordpress_files:
+    name: wordpress_files
+    driver: local
 
 networks:
-  wpnet:
+  inception:
+    driver: bridge

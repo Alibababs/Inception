@@ -1,6 +1,12 @@
-wp config create	--allow-root \
-	                --dbname=$SQL_DATABASE \
-	                --dbuser=$SQL_USER \
-					--dbpass=$SQL_PASSWORD \
-					--dbhost=mariadb:3306 --path='/var/www/wordpress'
-exec /usr/sbin/php-fpm7.4 -F
+[www]
+user = www-data
+group = www-data
+listen = wordpress:9000
+pm = dynamic
+pm.max_children = 5
+pm.start_servers = 2
+pm.min_spare_servers = 1
+pm.max_spare_servers = 3
+pm.max_requests = 500
+chdir = /
+catch_workers_output = yes
