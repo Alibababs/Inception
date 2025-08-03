@@ -21,10 +21,13 @@ services:
     volumes:
       - wordpress_files:/var/www/wordpress
     depends_on:
+      - redis
       - mariadb
     networks:
       - inception
     restart: always
+    expose:
+      - "9000"
 
   mariadb:
     build:
@@ -36,15 +39,40 @@ services:
     networks:
       - inception
     restart: always
-    
+    expose:
+      - "3306"
+
+  redis:
+    build:
+      context: ./requirements/bonus/redis
+    container_name: redis
+    networks:
+      - inception
+    restart: always
+    ports:
+     - '6379:6379'
+
+  ftp:
+    build:
+      context: ./requirements/bonus/ftp
+    container_name: ftp
+    env_file: .env
+    volumes:
+      - wordpress_files:/home/ftpuser/wordpress
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    networks:
+      - inception
+    restart: always
+
 
 volumes:
   wordpress_db:
-    name: wordpress_db
     driver: local
   wordpress_files:
-    name: wordpress_files
     driver: local
+#ADD DEVICE VOLUME !!!
 
 networks:
   inception:

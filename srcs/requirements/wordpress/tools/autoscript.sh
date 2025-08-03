@@ -13,7 +13,7 @@ if [ ! -f /var/www/wordpress/wp-config.php ]; then
 			--dbpass=$SQL_PASSWORD \
 			--dbhost=mariadb:3306 \
 			--path='/var/www/wordpress'
-
+	
 	wp --allow-root core install \
 		--url=pbailly.42.fr \
 		--title=inception \
@@ -28,6 +28,14 @@ if [ ! -f /var/www/wordpress/wp-config.php ]; then
 	wp --allow-root user create $WP_USER travailbidule@gmail.com \
 		--user_pass=$WP_UPASS \
 		--path='/var/www/wordpress'
+	
+	# wp config set WP_REDIS_PASSWORD "$REDIS_PASSWORD" --allow-root --path='/var/www/wordpress'
+	wp config set WP_REDIS_HOST redis --allow-root --path='/var/www/wordpress'
+	wp config set WP_REDIS_PORT 6379 --raw --allow-root --path='/var/www/wordpress'
+	wp config set WP_REDIS_CLIENT phpredis --allow-root --path='/var/www/wordpress'
+	wp plugin install redis-cache --activate --allow-root --path='/var/www/wordpress'
+	wp plugin update --all --allow-root --path='/var/www/wordpress'
+	wp redis enable --allow-root --path='/var/www/wordpress'
 fi
 
 [ -d /run/php ] || mkdir /run/php
