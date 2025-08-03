@@ -66,6 +66,15 @@ services:
       - inception
     restart: always
 
+  site:
+    build:
+      context: ./requirements/bonus/site
+    container_name: site
+    ports:
+      - "80:80"
+    networks:
+      - inception
+    restart: always
 
 volumes:
   wordpress_db:
