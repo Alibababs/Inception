@@ -78,6 +78,18 @@ services:
       - inception
     restart: always
 
+  adminer:
+    build:
+      context: ./requirements/bonus/adminer
+    container_name: adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - inception
+    depends_on:
+      - mariadb
+    restart: always
+  
 volumes:
   wordpress_db:
     driver: local

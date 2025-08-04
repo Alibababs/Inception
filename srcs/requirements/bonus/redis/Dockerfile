@@ -1,8 +1,7 @@
 FROM debian:bullseye
 
 RUN apt update -y && apt upgrade -y && \
-	apt install -y redis-server && \
-    apt clean && rm -rf /var/lib/apt/lists/*
+	apt install -y redis-server
 
 COPY conf/redis.conf /etc/redis/redis.conf
 

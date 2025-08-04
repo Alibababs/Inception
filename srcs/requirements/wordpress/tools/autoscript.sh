@@ -31,6 +31,7 @@ if [ ! -f /var/www/wordpress/wp-config.php ]; then
 		--user_pass=$WP_UPASS \
 		--path='/var/www/wordpress'
 	
+	# Redis configuration
 	# wp config set WP_REDIS_PASSWORD "$REDIS_PASSWORD" --allow-root --path='/var/www/wordpress'
 	wp config set WP_REDIS_HOST redis --allow-root --path='/var/www/wordpress'
 	wp config set WP_REDIS_PORT 6379 --raw --allow-root --path='/var/www/wordpress'
