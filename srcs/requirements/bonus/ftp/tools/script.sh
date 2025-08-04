@@ -1,26 +1,28 @@
 #!/bin/sh
 
-# Remplace le fichier de config s'il existe en tmp
-if [ -f "/tmp/vsftpd.conf" ]; then
-    cp /etc/vsftpd/vsftpd.conf /etc/vsftpd/vsftpd.conf.bak
-    mv /tmp/vsftpd.conf /etc/vsftpd/vsftpd.conf
+echo "⌛ Launch FTP..."
+
+if id "$FTP_USR" >/dev/null 2>&1; then
+    echo "User $FTP_USR already exists, skipping adduser."
+else
+    adduser --disabled-password --gecos "" "$FTP_USR"
 fi
 
-# Ajout utilisateur non interactif avec home défini
-adduser --disabled-password --gecos "" --home /home/ftpuser/wordpress $FTP_USR
+# Configurer le mot de passe
+echo "$FTP_USR:$FTP_PWD" | chpasswd
 
-# Configure le mot de passe
-echo "$FTP_USR:$FTP_PWD" | chpasswd &> /dev/null
+# Supprimer home par défaut et mettre un lien vers wordpress
+rm -rf "/home/$FTP_USR"
+ln -s /home/ftpuser/wordpress "/home/$FTP_USR"
 
-# Crée le dossier FTP s'il n'existe pas et donne les droits
-mkdir -p /home/ftpuser/wordpress
-chown -R $FTP_USR:$FTP_USR /home/ftpuser/wordpress
+# Changer la propriété du volume monté
+chown -R "$FTP_USR":"$FTP_USR" /home/ftpuser/wordpress
 
-# Crée le dossier obligatoire pour vsftpd secure_chroot_dir
+# Dossier nécessaire pour vsftpd secure_chroot_dir
 mkdir -p /var/run/vsftpd/empty
 
-# Ajoute l'utilisateur à la liste autorisée
-echo $FTP_USR | tee -a /etc/vsftpd.userlist &> /dev/null
+# Ajouter utilisateur à la liste autorisée si pas déjà dedans
+echo "$FTP_USR" >> /etc/vsftpd.userlist
 
-echo "FTP started on :21"
+echo "✅ FTP started on :21"
 exec /usr/sbin/vsftpd /etc/vsftpd/vsftpd.conf

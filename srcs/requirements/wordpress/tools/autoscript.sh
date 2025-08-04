@@ -4,7 +4,9 @@ echo "⏳ Waiting for MariaDB..."
 while ! mariadb -h mariadb -u"$SQL_USER" -p"$SQL_PASSWORD" -e "SELECT 1;" "$SQL_DATABASE" >/dev/null 2>&1; do
 	sleep 1
 done
-echo "✅ MariaDB is ready."
+echo "⌛ MariaDB is ready, proceeding with WordPress setup..."
+
+chown -R www-data:www-data /var/www/wordpress
 
 if [ ! -f /var/www/wordpress/wp-config.php ]; then
 	wp config create --allow-root \
@@ -38,5 +40,6 @@ if [ ! -f /var/www/wordpress/wp-config.php ]; then
 	wp redis enable --allow-root --path='/var/www/wordpress'
 fi
 
+echo "✅ WordPress setup completed successfully."
 [ -d /run/php ] || mkdir /run/php
 exec /usr/sbin/php-fpm7.4 -F

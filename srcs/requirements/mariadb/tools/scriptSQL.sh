@@ -5,7 +5,7 @@ mysqld_safe &
 
 # Attendre que MySQL soit prêt à accepter les connexions
 until mysqladmin ping --silent; do
-    echo "⏳ Waiting for MariaDB..."
+    echo "⏳ Waiting for MariaDB to start..."
     sleep 1
 done
 
