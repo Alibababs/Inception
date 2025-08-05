@@ -1,10 +1,10 @@
 #!/bin/sh
 
-echo "⏳ Waiting for MariaDB..."
+sleep 1
+
 while ! mariadb -h mariadb -u"$SQL_USER" -p"$SQL_PASSWORD" -e "SELECT 1;" "$SQL_DATABASE" >/dev/null 2>&1; do
 	sleep 1
 done
-echo "⌛ MariaDB is ready, proceeding with WordPress setup..."
 
 chown -R www-data:www-data /var/www/wordpress
 

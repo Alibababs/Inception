@@ -35,7 +35,7 @@ services:
     container_name: mariadb
     env_file: .env
     volumes:
-      - wordpress_db:/var/lib/mysql
+      - mariadb_data:/var/lib/mysql
     networks:
       - inception
     restart: always
@@ -91,11 +91,18 @@ services:
     restart: always
   
 volumes:
-  wordpress_db:
+  mariadb_data:
     driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/pbailly/data/mariadb
   wordpress_files:
     driver: local
-#ADD DEVICE VOLUME !!!
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/pbailly/data/wordpress
 
 networks:
   inception:
