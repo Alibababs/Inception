@@ -1,4 +1,5 @@
 up:
+	sudo cp /home/pbailly/data/env ./srcs/.env
 	docker compose -f srcs/docker-compose.yml up
 
 down:
@@ -12,6 +13,7 @@ restart: down up
 
 clean:
 	docker system prune -af --volumes
+	rm ./srcs/.env
 	sudo rm -rf /home/pbailly/data/mariadb/*
 	sudo rm -rf /home/pbailly/data/wordpress/*
 
