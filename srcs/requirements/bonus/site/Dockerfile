@@ -1,7 +1,7 @@
 FROM debian:bullseye
 
-RUN apt update -y && apt upgrade -y && \
-    apt install -y nginx
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends nginx
 
 COPY conf/index.html /var/www/html/index.html
 
