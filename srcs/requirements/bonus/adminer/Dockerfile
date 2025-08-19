@@ -1,11 +1,13 @@
 FROM debian:bullseye
 
-RUN apt-get update && apt-get install -y \
-        apache2 \
-        php \
-        php-mysql \
-        wget \
-        unzip && \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    apache2 \
+    php \
+    php-mysql \
+    wget \
+    unzip \
+    ca-certificates && \
+    rm -rf /var/lib/apt/lists/* && \
     mkdir -p /var/www/html && \
     wget "https://github.com/vrana/adminer/releases/download/v4.8.1/adminer-4.8.1.php" -O /var/www/html/adminer.php && \
     rm -f /var/www/html/index.html && \

@@ -26,8 +26,6 @@ services:
     networks:
       - inception
     restart: always
-    expose:
-      - "9000"
 
   mariadb:
     build:
@@ -39,8 +37,6 @@ services:
     networks:
       - inception
     restart: always
-    expose:
-      - "3306"
 
   redis:
     build:
