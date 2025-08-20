@@ -1,4 +1,4 @@
-FROM debian:bullseye
+FROM debian:bookworm
 
 ARG CADVISOR_VERSION=v0.47.2
 

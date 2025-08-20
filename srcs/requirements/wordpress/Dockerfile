@@ -1,4 +1,4 @@
-FROM debian:bullseye
+FROM debian:bookworm
 
 RUN apt-get update && apt-get install -y \
     wget \
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y \
     chmod +x wp-cli.phar && \
     mv wp-cli.phar /usr/local/bin/wp
     
-COPY conf/www.conf /etc/php/7.4/fpm/pool.d/www.conf
+COPY conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
 COPY tools/autoscript.sh /autoscript.sh
 
 EXPOSE 9000

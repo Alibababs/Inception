@@ -43,4 +43,4 @@ fi
 
 echo "✅ WordPress setup completed successfully."
 [ -d /run/php ] || mkdir /run/php
-exec /usr/sbin/php-fpm7.4 -F
+exec /usr/sbin/php-fpm8.2 -F
